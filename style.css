@@ -1,0 +1,233 @@
+:root {
+  --bg-gradient-start: #1d507b;
+  --bg-gradient-end: #f47a50;
+  --text-main: #ffffff;
+  --header-bg: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --primary-accent: #007bff;
+  --status-normal: #28a745;
+  --status-critical: #dc3545;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    var(--bg-gradient-start) 0%,
+    var(--bg-gradient-end) 100%
+  );
+  color: var(--text-main);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  padding-top: 70px;
+}
+
+.kontainer-dashboard {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.header-atas {
+  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 5px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  color: #333;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.brand-info {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-box {
+  width: 55px;
+  height: 55px;
+  margin-right: 15px;
+  overflow: hidden;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.judul-utama {
+  letter-spacing: 0.5px;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--primary-accent);
+}
+
+.judul-utama span {
+  color: #f47a50;
+  font-weight: 600;
+}
+
+.judul-tambahan {
+  font-size: 0.8rem;
+  margin: 0;
+  color: #6c757d;
+}
+
+.grid-data-udara {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.kolom-kolam {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.kartu-data {
+  background-color: rgba(245, 242, 242, 0.9);
+  color: #333;
+  border-radius: 10px;
+  padding: 20px;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  flex: 1;
+}
+
+.nilai-besar {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  font-weight: bold;
+  margin-top: 5px;
+  color: var(--primary-accent);
+}
+
+.label-kecil {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 10px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: white;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.status-aman {
+  background-color: var(--status-normal);
+}
+
+.status-bahaya {
+  background-color: var(--status-critical);
+}
+
+.tab-menu {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  color: var(--text-main);
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px 5px 0 0;
+  margin-right: 5px;
+  transition: background 0.3s;
+  font-weight: bold;
+}
+
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tab-button.aktif {
+  background: var(--card-bg);
+  color: #333;
+  border-bottom: 3px solid var(--primary-accent);
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tab-konten {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0 8px 8px 8px;
+  backdrop-filter: blur(6px);
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.aktif {
+  display: block;
+}
+
+.kotak-grafik {
+  height: 200px;
+  background-color: rgba(245, 242, 242, 0.6);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .grid-data-udara {
+    display: flex;
+    flex-wrap: wrap; /* kartu pindah baris jika sempit */
+    justify-content: center; /* tengah-kan semua kartu */
+    gap: 15px; /* jarak antar kartu */
+  }
+
+  .kartu-data {
+    width: 90%; /* lebar kartu lebih besar untuk mobile */
+    max-width: 250px; /* maksimal lebar tetap */
+    margin: 0 auto; /* pastikan kartu di tengah */
+    text-align: center; /* tulisan di tengah */
+  }
+
+  /* Perkecil ukuran tulisan */
+  .kartu-data .nilai-besar {
+    font-size: 1.5rem;
+  }
+  .kartu-data .label-kecil {
+    font-size: 0.75rem;
+  }
+
+  /* Icon sedikit lebih kecil */
+  .kartu-data i {
+    font-size: 1.5rem !important;
+  }
+}

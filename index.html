@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Monitoring Kolam Ikan Sederhana</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header-atas">
+      <div class="brand-info">
+        <div class="logo-box">
+          <img src="gambar/kptk.png" alt="Logo KPTK" />
+        </div>
+        <div>
+          <h1 class="judul-utama">BPPMVP KPTK <span>| SMART POND</span></h1>
+          <p class="judul-tambahan">Power By TeFa Link Solution</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="kontainer-dashboard">
+      <h2
+        style="
+          text-align: center;
+          margin-bottom: 30px;
+          font-weight: 500;
+          color: #10ccc3;
+        "
+      >
+        Dashboard <span style="color: #f47a50">Monitoring</span> Kualitas Air
+      </h2>
+
+      <!-- DATA UDARA -->
+      <div class="grid-data-udara">
+        <div class="kartu-data">
+          <i
+            class="fas fa-thermometer-half fa-2x"
+            style="color: var(--primary-accent)"
+          ></i>
+          <div class="label-kecil">Suhu Udara</div>
+          <div class="nilai-besar" id="air_temp">--°C</div>
+        </div>
+        <div class="kartu-data">
+          <i
+            class="fas fa-cloud-showers-heavy fa-2x"
+            style="color: var(--primary-accent)"
+          ></i>
+          <div class="label-kecil">Kelembaban</div>
+          <div class="nilai-besar" id="humidity">--%</div>
+        </div>
+      </div>
+
+      <!-- TAB MENU -->
+      <div class="tab-menu" id="tabMenu">
+        <button class="tab-button aktif" onclick="tampilTab('kolamA', this)">
+          Kolam A
+        </button>
+        <button class="tab-button" onclick="tampilTab('kolamB', this)">
+          Kolam B
+        </button>
+        <button class="tab-button" onclick="tampilTab('perbandingan', this)">
+          Perbandingan Tren
+        </button>
+      </div>
+
+      <div class="tab-konten">
+        <!-- TAB KOLAM A -->
+        <div id="kolamA" class="tab-pane aktif">
+          <h3 style="color: white; margin-bottom: 20px">Detail Kolam A</h3>
+
+          <div class="kolom-kolam">
+            <div class="kartu-data">
+              <i
+                class="fas a-solid fa-flask fa-2x"
+                style="color: var(--status-normal)"
+              ></i>
+              <div class="label-kecil">pH</div>
+              <div class="nilai-besar" id="ph_A">--</div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-solid fa-wind fa-2x"
+                style="color: var(--primary-accent)"
+              ></i>
+              <div class="label-kecil">DO (Oksigen)</div>
+              <div
+                class="nilai-besar"
+                style="color: var(--primary-accent)"
+                id="do_A"
+              >
+                --
+              </div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-temperature-low fa-2x"
+                style="color: var(--primary-accent)"
+              ></i>
+              <div class="label-kecil">Suhu Air</div>
+              <div class="nilai-besar" id="water_temp_A">--°C</div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-solid fa-droplet fa-2x"
+                style="color: #6c757d"
+              ></i>
+              <div class="label-kecil">TDS/Salinitas</div>
+              <div class="nilai-besar" id="salinity_A">-- ppm</div>
+            </div>
+          </div>
+
+          <!-- GRAFIK KOLAM A -->
+          <h4 style="color: white; margin-top: 30px">
+            Tren Data Kolam A (24 Jam)
+          </h4>
+          <div class="grid-data-udara">
+            <div class="kotak-grafik" style="flex: 1 1 45%">
+              <canvas id="chartPH_DO"></canvas>
+            </div>
+            <div class="kotak-grafik" style="flex: 1 1 45%">
+              <canvas id="chartWT_TDS"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB KOLAM B -->
+        <div id="kolamB" class="tab-pane">
+          <h3 style="color: white; margin-bottom: 20px">Detail Kolam B</h3>
+
+          <div class="kolom-kolam">
+            <div class="kartu-data">
+              <i
+                class="fas a-solid fa-flask fa-2x"
+                style="color: var(--status-normal)"
+              ></i>
+              <div class="label-kecil">pH</div>
+              <div
+                class="nilai-besar"
+                style="color: var(--primary-accent)"
+                id="ph_B"
+              >
+                --
+              </div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-solid fa-wind fa-2x"
+                style="color: var(--primary-accent)"
+              ></i>
+              <div class="label-kecil">DO (Oksigen)</div>
+              <div
+                class="nilai-besar"
+                style="color: var(--primary-accent)"
+                id="do_B"
+              >
+                --
+              </div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-temperature-low fa-2x"
+                style="color: var(--primary-accent)"
+              ></i>
+              <div class="label-kecil">Suhu Air</div>
+              <div class="nilai-besar" id="water_temp_B">--°C</div>
+            </div>
+            <div class="kartu-data">
+              <i
+                class="fas fa-solid fa-droplet fa-2x"
+                style="color: #6c757d"
+              ></i>
+              <div class="label-kecil">TDS/Salinitas</div>
+              <div class="nilai-besar" id="salinity_B">-- ppm</div>
+            </div>
+          </div>
+
+          <!-- GRAFIK KOLAM B -->
+          <h4 style="color: white; margin-top: 30px">
+            Tren Data Kolam B (24 Jam)
+          </h4>
+          <div class="grid-data-udara">
+            <div class="kotak-grafik" style="flex: 1 1 45%">
+              <canvas id="chartPH_DO_B"></canvas>
+            </div>
+            <div class="kotak-grafik" style="flex: 1 1 45%">
+              <canvas id="chartWT_TDS_B"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PERBANDINGAN -->
+        <div id="perbandingan" class="tab-pane">
+          <h3 style="color: white; margin-bottom: 20px">
+            Perbandingan Parameter Kunci Antar Kolam
+          </h3>
+
+          <div class="kolom-kolam">
+            <div class="kartu-data" style="grid-column: span 2">
+              <h5 style="color: #333">
+                <i class="fas fa-chart-line"></i> Tren Perbandingan pH
+              </h5>
+              <div class="kotak-grafik">
+                <canvas id="chartPH_Compare"></canvas>
+              </div>
+            </div>
+            <div class="kartu-data" style="grid-column: span 2">
+              <h5 style="color: #333">
+                <i class="fas fa-chart-line"></i> Tren Perbandingan DO
+              </h5>
+              <div class="kotak-grafik">
+                <canvas id="chartDO_Compare"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS Eksternal -->
+    <script src="script.js"></script>
+  </body>
+</html>
